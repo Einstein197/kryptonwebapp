@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #f1f8f4;
+  --color-card: #ffffff;
+  --color-ink: #10231c;
+  --color-ink-soft: #5d7a6e;
+
+  --color-brand-green: #16a34a;
+  --color-brand-green-dark: #0f7a37;
+  --color-brand-green-soft: #e3f6ea;
+
+  /* reward/sats accent - bitcoin-ish gold */
+  --color-brand-gold: #d9a441;
+  --color-brand-gold-light: #f0cd72;
+  --color-brand-maroon: #3a2a08;
+
+  --color-accent-cyan: #3fd4c8;
+  --color-accent-magenta: #d946a8;
+
+  --color-tile-navy: #1c2b3a;
+  --color-tile-orange: #ff8a3d;
+  --color-tile-pink: #ff5c7a;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 8px 24px -8px rgba(16, 70, 40, 0.14);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+/*
+ * Farm Themes - a purely cosmetic coin sink (no gameplay effect),
+ * picked from Profile. Overriding the same @theme variables under
+ * [data-theme="..."] on <html> cascades into every utility class that
+ * already reads them (bg-bg, bg-card, text-ink, bg-brand-green, ...) -
+ * no per-theme stylesheet or component changes needed. "classic_meadow"
+ * is the free default and intentionally has no override block here.
+ */
+[data-theme="autumn_harvest"] {
+  --color-bg: #fdf3e7;
+  --color-card: #fffaf3;
+  --color-ink: #3a2410;
+  --color-ink-soft: #8a6a4a;
+  --color-brand-green: #c2691d;
+  --color-brand-green-dark: #9c4f12;
+  --color-brand-green-soft: #f6e3cf;
+  --color-brand-gold: #b5742c;
+  --color-brand-gold-light: #e0a85c;
+}
+
+[data-theme="winter_frost"] {
+  --color-bg: #eef6fb;
+  --color-card: #ffffff;
+  --color-ink: #10263a;
+  --color-ink-soft: #5a7a90;
+  --color-brand-green: #2f8fd1;
+  --color-brand-green-dark: #1f6ca3;
+  --color-brand-green-soft: #dcecf7;
+  --color-brand-gold: #7fb8da;
+  --color-brand-gold-light: #b9dcee;
+}
+
+[data-theme="midnight_harvest"] {
+  --color-bg: #0d0f12;
+  --color-card: #17191d;
+  --color-ink: #e8ecef;
+  --color-ink-soft: #9aa3ab;
+  --color-brand-green: #22c55e;
+  --color-brand-green-dark: #16a34a;
+  --color-brand-green-soft: #1f2e24;
+  --color-brand-gold: #e0b34c;
+  --color-brand-gold-light: #f3d488;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 16s linear;
+}
+
+@keyframes farmer-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15%);
+  }
+}
+
+.animate-farmer-bob {
+  animation: farmer-bob 0.6s ease-in-out infinite;
+}

@@ -1,0 +1,8 @@
+/* Playwright component-test harness only - the real app's Tailwind build
+   (via Next.js) scans the whole project correctly on its own. This Vite-
+   based CT harness's root is this `playwright/` directory, which is a
+   sibling of `components/`/`app/`, not an ancestor, so Tailwind v4's
+   automatic source detection never sees those files unless told to. */
+@import "../app/globals.css";
+@source "../components";
+@source "../app";
